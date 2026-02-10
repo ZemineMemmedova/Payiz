@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Document</title>
+        <style>
+            body { margin: 0; }
+            #payiz { position: relative; overflow: hidden; height: 100vh; background: url('img/payiz.jpg') center/cover; }
+            #payiz > * { position: absolute; background: url('img/yarpaq.png') center/cover; }
+        </style>
+    </head>
+    <body>
+        <div id="payiz"></div>
+
+        <script>
+            const payiz = document.getElementById('payiz')
+            const arr = []
+
+            setInterval (yeni, 2000)
+            setInterval(dus, 40)
+
+            function yeni() {
+                let id = 'y' + arr.length
+                let x = rand(0, innerWidth)
+                let olcu = rand(50, 100)
+                let y = -1 * olcu
+                let suret = rand(20, 50) / 10
+                arr.push( {id, x, y, olcu, suret} )
+                payiz.innerHTML += `<div id="${id}"></div>`
+            }
+
+            function rand(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            function dus() {
+                for (let i = 0; i < arr.length; i++) {
+                    if ( arr[i] ) {
+                        let leaf = arr[i]
+                        let yarpaq = document.getElementById( leaf.id )
+                        if( leaf.y < innerHeight ) {
+                            leaf.y += leaf.suret
+                            leaf.x += Math.sin(leaf.y / 50) * 3
+
+                            yarpaq.style.width = leaf.olcu + 'px'
+                            yarpaq.style.height = leaf.olcu + 'px'
+                            yarpaq.style.left = leaf.x + 'px'
+                            yarpaq.style.top = leaf.y + 'px'
+                            // yarpaq.style.transform = `rotate(${rand(-10, 10)}deg)`
+                        } else {
+                            delete arr[i]
+                            yarpaq.remove()
+                        }
+                    }
+                }
+            }
+
+        </script>
+    </body>
+</html>
